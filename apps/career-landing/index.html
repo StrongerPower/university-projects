@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>未来职业导航科技有限公司 - 引领你的职业未来</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            color: #1d1d1f;
+            background-color: #ffffff;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* 导航栏 */
+        header {
+            background-color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 44px;
+            padding: 0 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo img {
+            height: 32px;
+            margin-right: 10px;
+        }
+
+        .logo span {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1d3557; /* 更新为logo的深蓝色 */
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            color: #1d1d1f;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #1d3557; /* 更新为logo的深蓝色 */
+        }
+
+        .cta-button {
+            background-color: #1d3557; /* 更新为logo的深蓝色 */
+            color: white;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .cta-button:hover {
+            background-color: #152742; /* 深蓝色的深色版本 */
+        }
+
+        /* 英雄区 */
+        .hero {
+            padding: 120px 0 60px;
+            text-align: center;
+            background: linear-gradient(to bottom, #f8f8f8, #ffffff);
+        }
+
+        .hero-logo {
+            max-width: 400px;
+            margin: 0 auto 40px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #1d3557, #457b9d); /* 更新为logo颜色 */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 21px;
+            font-weight: 400;
+            color: #86868b;
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .hero-image {
+            max-width: 80%;
+            margin: 0 auto;
+            border-radius: 8px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 特性部分 */
+        .features {
+            padding: 100px 0;
+            background-color: #fff;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 60px;
+            color: #1d3557; /* 更新为logo的深蓝色 */
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            color: #1d3557; /* 更新为logo的深蓝色 */
+            margin-bottom: 20px;
+        }
+
+        .feature-title {
+            font-size: 21px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #1d3557; /* 更新为logo的深蓝色 */
+        }
+
+        .feature-description {
+            font-size: 17px;
+            color: #86868b;
+            line-height: 1.6;
+        }
+
+        /* 我们的使命 */
+        .mission {
+            padding: 100px 0;
+            background-color: #f5f5f7;
+            text-align: center;
+        }
+
+        .mission-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .mission h2 {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            color: #1d3557; /* 更新为logo的深蓝色 */
+        }
+
+        .mission p {
+            font-size: 19px;
+            color: #1d1d1f;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        /* 客户群体 */
+        .audience {
+            padding: 100px 0;
+            background-color: #fff;
+        }
+
+        .audience-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .audience-card {
+            background-color: #f5f5f7;
+            border-radius: 16px;
+            padding: 40px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .audience-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .audience-card h3 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #1d3557; /* 更新为logo的深蓝色 */
+        }
+
+        .audience-card p {
+            font-size: 17px;
+            color: #1d1d1f;
+            line-height: 1.6;
+        }
+
+        /* 下载区域 */
+        .download {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #1d3557, #457b9d); /* 更新为logo颜色 */
+            color: white;
+            text-align: center;
+        }
+
+        .download h2 {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .download p {
+            font-size: 19px;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        .download-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .download-button {
+            display: flex;
+            align-items: center;
+            background-color: #ffffff;
+            color: #1d3557; /* 更新为logo的深蓝色 */
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .download-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .download-button svg {
+            width: 24px;
+            height: 24px;
+            margin-right: 10px;
+        }
+
+        /* 页脚 */
+        footer {
+            background-color: #f5f5f7;
+            padding: 50px 0;
+        }
+
+        .footer-logo {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo img {
+            height: 60px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #1d3557; /* 更新为logo的深蓝色 */
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #86868b;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #1d3557; /* 更新为logo的深蓝色 */
+        }
+
+        .footer-bottom {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #d2d2d7;
+            text-align: center;
+            color: #86868b;
+            font-size: 12px;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .audience-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .hero-logo {
+                max-width: 300px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-buttons, .download-buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-logo {
+                max-width: 250px;
+            }
+        }
+
+        /* 平台界面图样式 */
+        .platform-interface {
+            position: relative;
+            margin-top: 40px;
+        }
+
+        .platform-browser {
+            width: 100%;
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+
+        .browser-header {
+            background: #f0f0f0;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .browser-dots {
+            display: flex;
+            gap: 6px;
+            margin-right: 15px;
+        }
+
+        .browser-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .dot-red { background-color: #ff5f57; }
+        .dot-yellow { background-color: #ffbd2e; }
+        .dot-green { background-color: #28c941; }
+
+        .browser-address {
+            flex: 1;
+            background: #e0e0e0;
+            border-radius: 4px;
+            height: 24px;
+        }
+
+        .browser-content {
+            padding: 20px;
+        }
+
+        .dashboard-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 20px;
+        }
+
+        .sidebar {
+            background: #f8f8f8;
+            border-radius: 6px;
+            padding: 15px;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu-item {
+            padding: 10px;
+            margin-bottom: 5px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .sidebar-menu-item.active {
+            background: #1d3557;
+            color: white;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-rows: auto 1fr;
+            gap: 15px;
+        }
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .content-title {
+            font-weight: bold;
+            color: #1d3557;
+        }
+
+        .content-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .content-card {
+            background: white;
+            border-radius: 6px;
+            padding: 15px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .card-company {
+            font-weight: bold;
+        }
+
+        .card-match {
+            color: #28c941;
+        }
+
+        .card-position {
+            margin-bottom: 5px;
+        }
+
+        .card-location {
+            color: #86868b;
+            margin-bottom: 10px;
+        }
+
+        .card-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 10px;
+        }
+
+        .skill-tag {
+            background: #f0f0f0;
+            border-radius: 12px;
+            padding: 4px 8px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <nav class="container">
+            <a href="#" class="logo">
+                <svg width="32" height="32" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="200" cy="200" r="170" stroke="#1d3557" stroke-width="20" fill="none"/>
+                    <path d="M200 30L270 330L200 200L130 330L200 30Z" fill="#1d3557"/>
+                    <path d="M200 30L330 270L200 200L70 270L200 30Z" fill="#a8dadc" opacity="0.7"/>
+                </svg>
+                <span>未来职业导航</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#features">产品特点</a></li>
+                <li><a href="#mission">公司使命</a></li>
+                <li><a href="#audience">服务对象</a></li>
+                <li><a href="#download">立即加入</a></li>
+            </ul>
+            <a href="#download" class="cta-button">注册账号</a>
+        </nav>
+    </header>
+
+    <!-- 英雄区 -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-logo">
+                <svg width="100%" height="100%" viewBox="0 0 800 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <text x="20" y="100" font-family="Arial" font-weight="bold" font-size="70" fill="#1d3557">Future</text>
+                    <text x="20" y="170" font-family="Arial" font-weight="bold" font-size="70" fill="#1d3557">Career</text>
+                    <text x="20" y="240" font-family="Arial" font-weight="bold" font-size="70" fill="#1d3557">Navigation</text>
+                    <text x="430" y="240" font-family="Arial" font-weight="bold" font-size="70" fill="#1d3557">Technology</text>
+                    <circle cx="650" cy="130" r="100" stroke="#1d3557" stroke-width="12" fill="none"/>
+                    <path d="M650 30L700 230L650 130L600 230L650 30Z" fill="#1d3557"/>
+                    <path d="M650 30L750 180L650 130L550 180L650 30Z" fill="#a8dadc" opacity="0.7"/>
+                </svg>
+            </div>
+            <h1>引领你的职业未来</h1>
+            <p>集职业规划、实习推荐和技能培训于一体的综合性服务平台，为在校大学生和应届毕业生定制专属职业发展路径</p>
+            <div class="hero-buttons">
+                <a href="#download" class="cta-button">立即下载</a>
+                <a href="#features" class="cta-button" style="background-color: transparent; color: #1d3557; border: 1px solid #1d3557;">了解更多</a>
+            </div>
+
+            <!-- 平台界面模拟图 -->
+            <div class="platform-interface">
+                <div class="platform-browser">
+                    <div class="browser-header">
+                        <div class="browser-dots">
+                            <div class="browser-dot dot-red"></div>
+                            <div class="browser-dot dot-yellow"></div>
+                            <div class="browser-dot dot-green"></div>
+                        </div>
+                        <div class="browser-address"></div>
+                    </div>
+                    <div class="browser-content">
+                        <div class="dashboard-content">
+                            <div class="sidebar">
+                                <ul class="sidebar-menu">
+                                    <li class="sidebar-menu-item active">职业推荐</li>
+                                    <li class="sidebar-menu-item">实习机会</li>
+                                    <li class="sidebar-menu-item">技能评估</li>
+                                    <li class="sidebar-menu-item">职业规划</li>
+                                    <li class="sidebar-menu-item">导师匹配</li>
+                                    <li class="sidebar-menu-item">学习资源</li>
+                                </ul>
+                            </div>
+
+<div class="main-content">
+    <div class="tab-content" data-content="recommend" style="display: block;">
+        <div class="content-header">
+            <div class="content-title">为你推荐的实习机会</div>
+        </div>
+        <div class="content-cards">
+            <p>这里展示推荐岗位内容（默认显示）</p>
+        </div>
+    </div>
+    <div class="tab-content" data-content="intern" style="display: none;">
+        <div class="content-header">
+            <div class="content-title">实习机会</div>
+        </div>
+        <div class="content-cards">
+            <p>这里展示所有实习岗位列表</p>
+        </div>
+    </div>
+    <div class="tab-content" data-content="skills" style="display: none;">
+        <div class="content-header">
+            <div class="content-title">技能评估</div>
+        </div>
+        <div class="content-cards">
+            <p>技能评估模块内容</p>
+        </div>
+    </div>
+    <div class="tab-content" data-content="plan" style="display: none;">
+        <div class="content-header">
+            <div class="content-title">职业规划</div>
+        </div>
+        <div class="content-cards">
+            <p>展示用户的职业成长路径规划</p>
+        </div>
+    </div>
+    <div class="tab-content" data-content="mentor" style="display: none;">
+        <div class="content-header">
+            <div class="content-title">导师匹配</div>
+        </div>
+        <div class="content-cards">
+            <p>展示匹配到的行业导师信息</p>
+        </div>
+    </div>
+    <div class="tab-content" data-content="resources" style="display: none;">
+        <div class="content-header">
+            <div class="content-title">学习资源</div>
+        </div>
+        <div class="content-cards">
+            <p>提供相关视频、文章、资料等资源</p>
+        </div>
+    </div>
+</div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 特性部分 -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">创新功能，助力成长</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🧭</div>
+                    <h3 class="feature-title">个性化职业规划</h3>
+                    <p class="feature-description">基于AI分析你的兴趣、能力和市场需求，为你量身定制最适合的职业发展路径。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3 class="feature-title">精准实习推荐</h3>
+                    <p class="feature-description">智能匹配系统连接你与企业，提供与专业相关的高质量实习机会。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎓</div>
+                    <h3 class="feature-title">技能培训课程</h3>
+                    <p class="feature-description">提供针对性的职业技能培训，弥补专业教育与职场需求之间的差距。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h3 class="feature-title">行业导师指导</h3>
+                    <p class="feature-description">连接你与行业专家和职业导师，获取一对一的专业指导和建议。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3 class="feature-title">职业数据分析</h3>
+                    <p class="feature-description">实时洞察就业市场趋势，帮助你做出更明智的职业决策。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🤝</div>
+                    <h3 class="feature-title">校企合作桥梁</h3>
+                    <p class="feature-description">搭建学生与企业之间的桥梁，促进双方的深度合作与交流。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 我们的使命 -->
+    <section class="mission" id="mission">
+        <div class="container">
+            <div class="mission-content">
+                <h2>我们的使命与愿景</h2>
+                <p>未来职业导航科技有限公司致力于打造一个"高效、包容、可持续"的职业发展生态系统。我们的愿景是助力中国青年实现职业梦想，助推社会经济转型升级。</p>
+                <p>以技术创新为驱动，以服务学生与企业为使命，我们将不断优化平台功能，提升用户体验，确保每一位大学生都能在这里找到适合自己的职业发展路径。</p>
+                <p>同时，我们也将积极与企业合作，帮助企业更精准地找到合适的实习生和员工，实现多方共赢的局面。最终，我们希望通过这个平台，促进教育资源的公平分配和社会整体就业水平的提升。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 客户群体 -->
+    <section class="audience" id="audience">
+        <div class="container">
+            <h2 class="section-title">我们服务的对象</h2>
+            <div class="audience-cards">
+                <div class="audience-card">
+                    <h3>在校大学生</h3>
+                    <p>针对大二至大四的本科生、硕士生和博士生（18-24岁），我们提供职业规划、实习推荐和技能培训服务，帮助你在职业起步阶段建立竞争优势。</p>
+                    <p>无论你是计算机、工程、经济还是管理专业的学生，我们都能为你提供专业的职业发展指导。</p>
+                </div>
+                <div class="audience-card">
+                    <h3>招聘企业与导师</h3>
+                    <p>为中小企业及初创公司提供高质量的人才匹配服务，帮助企业找到最合适的实习生和员工。</p>
+                    <p>同时，我们也为行业专家和职业导师提供专业的平台和工具，帮助他们更好地指导学生的职业发展。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 下载区域 -->
+    <section class="download" id="download">
+        <div class="container">
+            <h2>立即加入未来职业导航</h2>
+            <p>下载我们的应用或访问官方网站，开启你的职业发展之旅</p>
+            <div class="download-buttons">
+                <a href="#" class="download-button">
+                    <svg viewBox="0 0 24 24" fill="#1d3557">
+                        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2
