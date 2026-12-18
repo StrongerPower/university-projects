@@ -1,0 +1,7 @@
+* text=auto
+*.java text eol=lf
+*.py text eol=lf
+*.cpp text eol=lf
+*.c text eol=lf
+*.webp binary
+systems/huffman/sample.txt -text
